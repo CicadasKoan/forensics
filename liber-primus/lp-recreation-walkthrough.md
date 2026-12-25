@@ -104,6 +104,8 @@ The [method](./pipeline.txt), [rune font](./LPRunes.tff) and [docx](./LPpages.do
    - **Width:** `15.23 cm`, **Height:** `22.84 cm`, all margins `0`
 4. Click **Save Form**. Select `LP` again and check that the numbers stayed the same.
 
+![Print setting](./printer-settings.png)
+
 ### Printer
 1. **Add a printer** > **The printer that I want isn't listed** > local printer with manual settings.
 2. Use an existing port: `FILE:` (Print to File).
