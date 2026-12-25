@@ -8,7 +8,7 @@ Walkthrough of an outside test in normal desktop Word 2010, 25 December 2026.
 typed runes in Word 2010  ->  PDF saved by Word  ->  JPGs made by ImageMagick on Ubuntu 12.04
 ```
 
-The method, rune font and Word document came from [Dropflux](https://github.com/Dr0pflux) and [pipeline.txt](./pipeline.txt). This test followed that method on a separate computer.
+The [method](./pipeline.txt), [rune font](./LPRunes.tff) and Word document came from [Dropflux](https://github.com/Dr0pflux) and [pipeline.txt](./pipeline.txt). This test followed that method on a separate computer.
 
 ## What this shows, and what it does not
 
