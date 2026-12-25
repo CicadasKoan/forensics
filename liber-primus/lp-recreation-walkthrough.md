@@ -113,6 +113,8 @@ The [method](./pipeline.txt), [rune font](./LPRunes.tff) and [docx](./LPpages.do
 4. Do not share it or print a test page.
 5. Set it as the **default printer**. It must have the green tick.
 
+![pdf-printer](./3-pages-and-printer.png)
+
 ---
 
 ## 6. Make the PDF
