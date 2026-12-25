@@ -198,6 +198,8 @@ You get `0.jpg` to `12.jpg`. Files `0`, `1`, `7`, and `8` are filler.
 
 ## 9. The Hashes
 
+![hash](./hash.png)
+
 | Output File | Full Page | SHA-256 |
 | :--- | :--- | :--- |
 | `2.jpg` | Page 33 | `39780578c48d318310c3bccb0bc30e96adcb5b2de6e4a965000c55465375861d` |
