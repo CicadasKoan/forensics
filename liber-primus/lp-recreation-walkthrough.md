@@ -16,7 +16,7 @@ Typed runes in Word 2010
   -> JPGs made by ImageMagick on Ubuntu 12.04
 ```
 
-The method, rune font, and Word document come from **Healthy Realist [DCPH]** (`PIPELINE.txt`, third edition, 25 December 2026). This test followed that method on a separate computer. The third edition notes that a 9 of 9 match in normal desktop Word had not been seen yet.
+The [method](./pipeline.txt), [rune font](./LPRunes.tff) and [docx](./LPpages.docx) came from [Dropflux](https://github.com/Dr0pflux) and [pipeline.txt](./pipeline.txt). This test followed that method on a separate computer.
 
 ---
 
