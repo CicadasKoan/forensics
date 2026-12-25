@@ -1,0 +1,566 @@
+LIBER PRIMUS (CICADA 3301): HOW THE RUNE PAGES WERE MADE
+Full pipeline, versions, settings and proof, for outside verification
+25 December 2026, third edition. The printer step in the second edition was
+wrong ("A4 Rotated" is ignored by Word). LPRunes.ttf and LPpages.docx have not
+changed since the second edition.
+
+This is about how the images were made. It does not try to solve the text.
+The tests were run by an AI (Claude) for a Liber Primus researcher.
+
+
+1. RESULT
+
+  Nine released pages were rebuilt from typed text to finished JPG with
+  Microsoft's and Ubuntu's own programs. All nine files are BYTE-IDENTICAL to
+  the released ones: pages 33, 34, 35, 36, 37, 45, 46, 47, 48 (full numbering).
+
+    typed runes in Microsoft Word 2010, 6 x 9 in page, 1.5 in margins
+      -> saved as PDF by 32-bit Office 2010, with Windows' built-in "MS Publisher
+         Imagesetter" as default printer and a 15.23 x 22.84 cm paper size
+      -> convert -density 400 pages.pdf %d.jpg      on Ubuntu 12.04
+      -> the released JPGs
+
+  The Word and PDF steps ran on real Windows. Nothing was cleaned up afterwards.
+
+  READ THIS BEFORE QUOTING IT
+  - FIRST OUTSIDE TEST, 25 December 2026. Someone else ran LPpages.docx on their
+    own Windows machine, in 32-bit Word 14.0.4734.1000 (the 2010 Release
+    Candidate, a pre-release), then converted it on Ubuntu 12.04. Word used Letter
+    paper, so it did not match the released pages (0 of 9). But all 13 JPGs were
+    byte-identical to what my own Letter run had already given, which they had
+    never been sent. So desktop Word behaves as predicted.
+  - The full 9 of 9 in desktop Word, with the printer step below, has NOT been
+    seen yet. It is a prediction.
+  - What I ran on real Windows: the Word 2010 layout engine (from Microsoft's
+    server product) and desktop Office 2010's PDF code. Section 6 lists
+    everything I had to do to run them on their own.
+  - The rune font is a recreation. The original has not been found.
+  - The printer setting was chosen because it fits the pages. It is not proof of
+    which printer the author had.
+
+
+2. SOFTWARE
+
+  A. Word 2010, layout                                               PROVEN FIT
+     What people should use:  Word 2010, 32-bit
+     What I ran: the same engine from the SharePoint Server 2010 trial, 64-bit
+                 sword.dll  version 14.0.4762.1000  built 27 March 2010
+                 sha256 548214d6a7e561a62e8589805c0d02d4604be15a2709f934c2cd942178077919
+     Helpers     msoserver.dll 14.0.4760.1000, gfxserver.dll 14.0.4750.1000,
+                 oartserver.dll 14.0.4756.1000, ogl.dll 14.0.4730.1010
+     Release     the original 2010 release, no service pack
+     Page        https://www.microsoft.com/download/details.aspx?id=16631
+     Direct      https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe
+                 587,745,856 bytes, signed by Microsoft
+                 sha256 f79f370b11b209eb91b8f7ea7cdafc7a51d3578b39802c706ebdf2822427f670
+     No product key was needed or used.
+
+  B. Office 2010, PDF writer, 32-bit                                 PROVEN FIT
+     What people should use:  comes with Word 2010, nothing extra to install
+     What I ran: the same files from Access Database Engine 2010, Service Pack 2
+                 EXP_PDF.DLL  14.0.7010.1000  built 18 February 2013
+                 sha256 baae2e026c83cc200281775c58faf1275bf26b26c2c54fbe440654eb0d9f49ef
+                 MSO.DLL      14.0.7015.1000  built 27 June 2013
+                 sha256 d6db37fc839b1107bc77e77853fb784b2cdc34ae2a832625c07a0a973de40a34
+     Installer   AccessDatabaseEngine.exe, 26,554,784 bytes, signed 29 June 2013
+                 sha256 2b94903a1b87ea55f4bc28457be5c602c6194de7e79b8e22d7b723d5ef351587
+                 Microsoft's old link is dead. Chocolatey lists the same sha256
+                 for the file its package downloads from Microsoft:
+                 https://community.chocolatey.org/packages/MSAccess2010-redist-x86
+
+  C. Windows
+     What people should use:  Windows 7
+     What I ran: Windows Server 2012 R2 Datacenter trial, 6.3.9600, 2013
+                 https://download.microsoft.com/download/5/8/1/58147EF7-5E3C-4107-B7FE-F296B05F435F/9600.16415.amd64fre.winblue_refresh.130928-2229_server_serverdatacentereval_en-us.vhd
+     Printer     MS Publisher Imagesetter, a driver that comes with Windows
+                 (prnge001.inf). I read its page numbers from real Windows.
+
+  D. PDF to JPG                                                          PROVEN
+     System      Ubuntu 12.04 LTS "Precise Pangolin", 64-bit, April 2012
+     ImageMagick 8:6.6.9.7-5ubuntu3   (6.6.9-7, dated 17 February 2012, Q16)
+     Ghostscript 9.05~dfsg-0ubuntu4   (9.05, 2012)
+     Libraries   libjpeg-turbo8 1.1.90+svn733-0ubuntu4, liblcms2-2
+                 2.2+git20110628-2ubuntu3
+     Disc        https://old-releases.ubuntu.com/releases/12.04/
+                 ubuntu-12.04-desktop-amd64.iso
+                 sha256 eca367bb12f7bf197cfb2ab4835ac073b9ed902a8c37c075c28dd6b9f0e4bb55
+     Packages    http://old-releases.ubuntu.com/ubuntu/  (release "precise")
+     Ghostscript is on the disc. ImageMagick is a separate install.
+     I ran Ubuntu's original April 2012 packages. Later updates that also match:
+     ImageMagick 5ubuntu3.2, .3 and .4, Ghostscript 0ubuntu4.2 and .5.
+     ImageMagick 5ubuntu3.5 to .9 (November 2016 on) give 0 of 9.
+
+  E. Which Word did the author use?
+     Not settled. Word 2007, 2010 and 2013 PDFs all follow the same coordinate
+     rule. Only the 2010 engine was run.
+     One line (page 47, line 4) points to 32-bit Office. 64-bit Office 2010
+     matched 107 of 108 lines on Linux and drew that picture 1 pixel too narrow.
+
+
+3. THE TWO FILES YOU NEED (nobody hosts these)
+
+  LPRunes.ttf          the recreated rune font. Its name inside Word is "LPR".
+    sha256 199c8964942914a90acaeb567256f1f01ed18c9d7208f2f3e719b570890aa11d
+  LPpages.docx         the typed document
+    sha256 b3445a1cf768bd49db38b0d2462244a50bab00eba84861b89f0a8b8d25716705
+
+  Optional, to test the JPG step on its own:
+  pages_from_word.pdf  the PDF made on real Windows, untouched
+    sha256 26bd412a731515b4eb7b8fc8507ed706905bfaabc5ce38447f9ffeafa4b5bd39
+    (A PDF you make yourself has a different hash, because it stores the date.)
+
+  The font
+  - Runes sit on ordinary letter keys (table in section 10).
+  - Letter shapes were traced from the released pages at 600 DPI.
+  - It is marked "restricted, no embedding". That makes Office turn the text
+    into pictures, which is what the released pages contain.
+
+  The document, 13 pages
+    1-2    filler lines standing in for the unknown text before page 33
+    3-7    released pages 33-37
+    8-9    filler lines
+    10-13  released pages 45-48
+
+
+4. DO IT YOURSELF
+
+  You need: a Windows 7 PC with 32-bit Word 2010, and Ubuntu 12.04.
+  Use a copy of Word you own. As far as I know Microsoft no longer offers it.
+  If a step on Windows does not match, that is important. Please post the PDF.
+
+  STEP 1. Font
+    Right-click LPRunes.ttf, Install. If you installed my first version, remove
+    that one first and restart.
+
+  STEP 2. Printer (no real printer needed)
+    A. Make the paper size
+       1. Press Windows+R and run:  rundll32 printui.dll,PrintUIEntry /s /t0
+       2. Tick "Create a new form". Form name: LP
+       3. Units: Metric.  Width 15.23cm   Height 22.84cm   all margins 0
+       4. Save Form, then Close.
+       The numbers must be exact. 15.24 does not work.
+    B. Add the printer
+       1. Devices and Printers > Add a printer > local printer, manual settings
+       2. Existing port: FILE: (Print to File)
+       3. Manufacturer: Generic.  Printer: MS Publisher Imagesetter
+       4. Finish, then right-click it > Set as default printer.
+    You do not need to pick the LP paper anywhere. Word finds it by itself.
+    Why: section 5.
+
+  STEP 3. Word
+    1. Close Word if it is open, then open LPpages.docx.
+    2. These settings are already in the file:
+         Page size          6 x 9 inches
+         Margins            1.5 inches on all four sides
+         Header, footer     0.5 inch, empty
+         Font               LPR, 22 pt
+         Line spacing       single, 0 pt before and after
+         Alignment          left
+         Widow control      off
+         Hyphenation        none. Every line wraps by itself.
+         Hidden detail      23 spaces before page 33 line 12, and 2 spaces
+                            before page 36 line 3 (reason in section 7)
+       To build it by hand, use these settings and the text in section 11.
+    3. File > Save As > PDF, then Options:
+         Optimize for                                 Standard
+         Page range                                   All
+         Document structure tags for accessibility    on  (default)
+         Create bookmarks                             off (default)
+         ISO 19005-1 compliant (PDF/A)                off (default)
+         Bitmap text when fonts may not be embedded   ON  (default)
+       Save it as pages.pdf.
+
+  STEP 4. Ubuntu 12.04
+    1. Start the disc in section 2D, or install it in a virtual machine.
+    2. Use only the original April 2012 packages:
+         echo "deb http://old-releases.ubuntu.com/ubuntu precise main universe" | sudo tee /etc/apt/sources.list
+         sudo apt-get update
+         sudo apt-get install imagemagick ghostscript
+       Check:  convert -version   must say 6.6.9-7 2012-02-17
+               gs --version       must say 9.05
+    3. convert -density 400 pages.pdf %d.jpg
+    4. sha256sum *.jpg
+    Files 2-6 should be pages 33-37. Files 9-12 should be pages 45-48.
+
+  EXPECTED SHA-256
+  39780578c48d318310c3bccb0bc30e96adcb5b2de6e4a965000c55465375861d  page 33
+  f123b66eefa1b4409750c5ea3879bfe64728c6aa1e1398cb8fbd0fa8b1cf1f50  page 34
+  90fa414c464e86435bdb22f051f9670e886e3dd1c0b6d8954be94b86188da94b  page 35
+  b57ec6b12cb9a505eec6a77c64ddf63bf30a1bfb44dd5cdca35d900feed1b651  page 36
+  1ceef52570621785a021febff39003538f810179e5767ef5279a59c0c05c9985  page 37
+  318bb587f4dcab11b4db7ba3b8bb13b7913ca79bb409e1c987595503a22e0522  page 45
+  6f769f266865ddb30b0cb34e82c664a87ba409f674dc52ad3af7c85be443fb5c  page 46
+  701b66d1fe98f730dadc5d7d8e1bc3b9a8e20547c1ffb423011f436037dba8b0  page 47
+  0cb60ca12b1bf5f9fc03026314018a0d5ee73f813ac86ca4197629c60f2cb80a  page 48
+  Released files to compare with:
+  https://github.com/cicada-solvers/iddqd/tree/master/liber-primus__images--full
+  (commit 0e3789ad2949c62ea7fb9e3e00ded93df3b3ce07)
+
+  IF THE HASHES DO NOT MATCH
+  Look inside the PDF. Each rune line should be ONE black and white picture,
+  left edge 108.02 pt. A line is cut in two only at Word's 256-character limit.
+  Page 33 (PDF page 3) in my PDF, positions measured from the bottom left:
+  221.08 x 33.84 pt   at x 108.02  y 506.14   1842 x 282 px
+  221.22 x 33.84 pt   at x 108.02  y 472.30   1843 x 282 px
+  126.83 x 33.84 pt   at x 108.02  y 438.31   1056 x 282 px
+  102.34 x 33.84 pt   at x 227.83  y 438.31    852 x 282 px
+  220.56 x 33.84 pt   at x 108.02  y 404.47   1838 x 282 px
+  216.86 x 33.84 pt   at x 108.02  y 370.63   1807 x 282 px
+  221.78 x 33.84 pt   at x 108.02  y 336.67   1848 x 282 px
+  220.64 x 33.84 pt   at x 108.02  y 302.81   1838 x 282 px
+  219.08 x 33.84 pt   at x 108.02  y 268.97   1825 x 282 px
+  214.66 x 33.84 pt   at x 108.02  y 235.01   1788 x 282 px
+  222.41 x 33.84 pt   at x 108.02  y 201.17   1853 x 282 px
+  216.33 x 33.84 pt   at x 108.02  y 167.30   1802 x 282 px
+  221.91 x 33.84 pt   at x 108.02  y 133.34   1849 x 282 px
+  - If 2.jpg starts with 33de5b55, Word used Letter paper. Check step 2.
+  - If the runes are text and not pictures, check "Bitmap text" in step 3.
+  - If lines break in other places, the wrong font is installed.
+
+
+5. WHY THE PRINTER MATTERS
+
+  Word stretches every page by a tiny amount that comes from the default
+  printer, even when saving a PDF. The nine pages need, with this font:
+      across   1/3400 to 1/3426
+      down     1/5244 to 1/5647  (calculated)
+
+  How Word 2010 chooses the paper (read from its own code, and checked on real
+  PDFs from the web). For a 6 x 9 inch page:
+      1. any paper the printer offers within 1/6 inch of 6 x 9 is used
+      2. if there is none and the printer takes custom sizes, Word asks for 6 x 9
+      3. otherwise Letter, or A4 if the printer's default is A4
+  The printer's own "paper size" setting is otherwise ignored. That is why the
+  steps above create a paper close to 6 x 9.
+
+  Tested through the whole chain on real Windows. Printer numbers read from
+  Windows itself:
+      printer and paper Word uses                across   down    lines   JPGs
+      MS Publisher Imagesetter, 15.23 x 22.84    1/3417   1/5524   108    9 of 9
+      any borderless 600 DPI printer, Letter     1/3756   1/5342    10    0 of 9
+      any borderless 600 DPI printer, A4         1/3944   1/5469     6    0 of 9
+  On Windows 7, the built-in XPS printer reports the same numbers for this paper.
+  On Windows 8 and later it rounds differently, so use the Imagesetter there.
+
+  The formula, at 600 DPI, from the numbers the printer driver reports:
+      k = 100 x width in mm / width in dots      (HORZSIZE, HORZRES)
+      stretch across = (3600k - round(3599k)) / round(3599k)
+      down: the same with VERTSIZE, VERTRES, 5400 and 5399
+  Checked on 102 real 6 x 9 inch Word PDFs from the web: 25 match one of four
+  plain Letter or A4 setups in both directions. 4 more match a 6 x 9 sheet with
+  1/6 inch margins, which is rule 2 above.
+
+  LEAD: the author's printer must fall in the across range too. The down range
+  moves with the original font's proportions. The paper used here is only a way
+  to reach the right numbers. It says nothing about the author's printer.
+
+
+6. EXACTLY WHAT I RAN, AND EVERYTHING I DID TO IT
+
+  On Windows Server 2012 R2 (trial), with LPRunes.ttf installed normally:
+
+  Word layout
+  - A small launcher calls sword.dll the way Microsoft's own wdsrvworker.dll
+    does: PwwsCreate, Pwls, SetVpiwl, SetVpiwfm, SetVpiwmsu, Init,
+    OpenDocument, RenderSections.
+  - Settings are the server's defaults, except Dpi 600 instead of 576.
+  - Word's page records (EMF) are saved just before its PDF writer.
+
+  Printer numbers
+  - The server version uses the screen as its reference, not a printer. So in
+    each page record I replaced the screen's numbers with the printer's: size in
+    dots, size in mm, page frame, and the DPI tag (96 to 600). Desktop Word gets
+    these from the default printer.
+  - The text, positions and spacing are Word's own and were not touched.
+
+  PDF writing
+  - A second small launcher starts GDI+ and calls MSO.DLL function 5428, which
+    uses EXP_PDF.DLL. Options: print quality, and "bitmap text when fonts may
+    not be embedded".
+  - MSO.DLL refuses to load its PDF part outside a full Office program. That one
+    check is skipped in memory. The files on disk are unchanged.
+  - The PDF was used exactly as written.
+
+  JPG
+  - Original Ubuntu 12.04 packages, unpacked into their own root folder and
+    started there, on Ubuntu 24.04. No changes to them.
+
+  Both launchers are my code. I can share them with anyone who wants to repeat
+  this part.
+
+
+7. WHY THIS IS MORE THAN A LUCKY FIT
+
+  Matching pages you have tuned to proves little. These tests are stronger.
+
+  BLIND TEST. Rune widths were solved from one set of pages only, starting from
+  plain averages. Word then laid out the other set, which was never used.
+      solved on 33-37, tested on 45-48:   36 of 48 lines pixel-perfect
+      solved on 45-48, tested on 33-37:   44 of 60 lines pixel-perfect
+  Control: the same test on rune spacing alone, with ordinary rounding in place
+  of Word's rule:
+      solved on 33-37, tested on 45-48:    0 of 48 lines
+      solved on 45-48, tested on 33-37:    2 of 60 lines
+  This test was run on Linux with the same Word engine. Not blind: the letter
+  shapes, font size, page stretch and hidden spaces were set earlier using the
+  pages.
+
+  LINE BREAKS. All 108 lines wrap where the released pages do.
+
+  WORD'S SPACING HABIT. Word shifts some runes by 1 pixel (1/600 in) in a
+  pattern that depends on the whole line, worked out in blocks of up to 1,023.5
+  pixels. This explains the "1,024" that kept turning up. The pages follow it.
+
+  256-CHARACTER CUTS. Word sends text to the page 256 characters at a time. The
+  pages have cuts exactly 256 characters apart:
+      pages 33-37: after characters 70, 559, 815, 1069, 1325, 1581
+      pages 45-48: after characters 253, 509, 765, 1021, 1277
+  In 33-37 two gaps are off. They fit if 23 and 2 more characters were there
+  but invisible, just before page 33 line 12 and page 36 line 3. Spaces were
+  used here. A paragraph mark plus 22 spaces, and one plus 1 space, also work.
+
+  PICTURE POSITIONS. In real PDFs from desktop Word 2007, 2010 and 2013 that
+  contain this kind of picture, the pictures sit on the page grid the same way
+  the released pages need.
+
+  COORDINATE RULE. Word writes every position X, in 1/600 inch, as
+  X + 0.2 x round(5 x X x s). In 6 x 9 inch PDFs from the web this explains
+      118 Word files:                  99.9% of positions (median)
+      33 files from other programs:    7% to 32%
+  The released pages follow it.
+
+  JPG TOOLS. Same nine PDFs from an earlier rebuild, whole-file matches:
+      Ghostscript 9.05 + ImageMagick 6.6.9-7  (Ubuntu 12.04)   9 of 9
+      Ghostscript 9.04 + ImageMagick 6.6.0-4  (Ubuntu 11.10)   0 of 9
+      Ghostscript 9.04 + ImageMagick 6.6.9-7                   0 of 9
+      Ghostscript 9.05 + ImageMagick 6.6.0-4                   0 of 9
+      Ghostscript 9.10 + ImageMagick 6.6.9-7                   0 of 9
+      Ghostscript 9.05 + ImageMagick 6.8.8-2                   0 of 9
+
+
+8. PROVEN, INFERRED, UNKNOWN
+
+  PROVEN
+  - These inputs, through these programs, give the nine exact files.
+  - Ghostscript 9.05 with ImageMagick 6.6.9-7 is the only pair tested that works.
+
+  STRONGLY SUPPORTED
+  - The runes were laid out by Microsoft Word and saved with Office's PDF code.
+
+  INFERRED
+  - 32-bit Office (one line).
+  - The 23 and 2 invisible characters. Their count is needed. Their kind and
+    why they are there are not known.
+
+  UNKNOWN
+  - The original font, and its point size. Sizes 16, 19, 22, 25 and 28 pt can
+    all fit. 24 pt does not. 22 pt is used here.
+  - Which Word version, which Windows, which printer. See the lead in section 5.
+  - The text before pages 33 and 45. Only its length matters. Counting from the
+    start of the document, page 33 must begin 186 characters past a multiple of
+    256, and page 45 must begin 3 past one. Here the filler is 698 characters
+    before page 33 and 665 before page 45.
+  - Whether the other pages were made the same way. Only the nine pages with
+    nothing but runes were rebuilt.
+
+  WHAT WOULD BREAK THE CLAIM
+  - Desktop Word 2010 failing to match with the printer step in section 4.
+  - Another program that passes the blind test as well as Word does.
+
+
+9. THE OTHER PAGES (headers only)
+
+  All 75 pages are 2400 x 3600 px, 6 x 9 inches at 400 DPI. Unsolved page N is
+  full page N+17.
+  Group A  17-74               quality 92, 4:2:0, 400 DPI, with Ghostscript's
+                               2,576-byte sRGB profile. The nine are in here.
+  Group B  04-07, 09, 14-16    the same without the profile. Ubuntu 11.10, or
+                               12.04 with -strip. The files cannot say which.
+  Group C  00-03, 08, 10-13    rewritten by OutGuess. No DPI, no profile.
+                               Quality 100: 00, 01, 02, 13. Others quality 75.
+  The Latin letters match Adobe's Futura Std Book, 28 pt on title pages.
+
+  Oddities
+  05       360 bytes of hex text after the image, then the same JPG backwards
+  10       pages 11, 12 and 13 attached whole after the image
+  00-03    OutGuess: a PGP-signed message in each
+  08       OutGuess: 140 bytes, unsigned, "For those who have fallen behind:"
+  10-13    OutGuess: a 1,234-byte PGP-signed message in each
+  17-74    nothing appended. OutGuess with no key finds nothing readable.
+  The PGP signatures were not checked against Cicada's key.
+
+
+10. RUNE KEYS AND WIDTHS
+
+  Units per em 14640. The last column is the width in 1/600 inch at 22 pt.
+  Widths can move by a unit or two and still match, so they are one valid set,
+  not the original font's exact numbers.
+
+  key  rune                                        units   1/600 in
+  A  ᛖ                                                7122   89.187
+  B  ᛞ                                                7111   89.049
+  C  ᚪ                                                4554   57.029
+  D  ᚫ                                                4698   58.832
+  E  ᛏ                                                6433   80.559
+  F  ᚩ                                                4596   57.555
+  G  ᛠ                                               10558   132.215
+  H  ᛉ                                                8105   101.497
+  I  ᚳ                                                6405   80.208
+  J  ᚾ                                                4653   58.268
+  K  ᚦ                                                4462   55.877
+  L  ᛗ                                                7112   89.062
+  M  ᚷ                                                5818   72.857
+  N  ᛁ                                                1853   23.205
+  O  ᚹ                                                4533   56.766
+  P  ᛟ                                                5904   73.934
+  Q  ᚢ                                                6849   85.768
+  R  ᛒ                                                4682   58.632
+  S  ᚱ                                                4654   58.281
+  T  ᛋ                                                4738   59.333
+  U  ᛝ                                                6662   83.427
+  V  ᛚ                                                4439   55.589
+  W  ᛡ                                                6941   86.921
+  X  ᚠ                                                4532   56.753
+  Y  ᛄ                                                5969   74.748
+  Z  ᚻ                                                6004   75.187
+  a  ᛈ                                                6555   82.087
+  b  ᛇ                                                5411   67.761
+  c  separator dot                                    1931   24.181
+  y  ᚣ                                                6848   85.756
+  :  two stacked dots (middle of the four-dot mark)   1759   22.028
+
+
+11. TYPED TEXT, WITH WORD'S LINE BREAKS
+
+  "c" is the separator dot. "c:c" is the four-dot mark, typed as three
+  characters. Page 37 has one split across lines 6 and 7. Do not press Enter at
+  line ends. Word wraps them.
+
+  page 33
+     1  ABCDEFGAGHIGEcFBIGJIK
+     2  LcBcMNIOPcCQRIDcKScTyCcEKRcUOTSN
+     3  UcRNCDVcESWDXBcUYFcWGHcCWZcSR
+     4  NcBWYCaSTcQWcZMcVPXcZMDTc:caOMM
+     5  cLPCJScFPBcMPXGcWMIcHGXVcRD
+     6  acFYacYLGcJcHCc:cWATMDKcYMHFK
+     7  YIycQYKYCJERcIaWYTDcTLcZBG
+     8  HQLcEGAyXcYETLBPNUCHAacV
+     9  bBKcCTHcIRQPIRVJPUHFcAIcUP
+    10  INRaDcyAYUcBQScHPFcXOFcyNXQbcV
+    11  EaRLcbUcQISWcAFNyYEWcAXbXVcN
+    12  c:cyMXUWaMRcWFMWcPJOWaPcKacPM
+  page 34
+     1  VKcaBcKbRcWCRCcJLcIJAWOUEScUD
+     2  VPNbycUWJEcSNcTCAcbQcUBYcXSGL
+     3  GCcDacEXcAEMJXNXcSZSbRc:cZaEcbS
+     4  UWROVEcLHKcJYIDcMacTAFcQUFcE
+     5  aNyJCcEOcXLJPJIRc:cYHWcPCNDUcRc
+     6  HEYNTc:cGcIASKyFycaDMcWYNFcSK
+     7  GcbKFHcJSJDNHcNcUyDWDLcOAcbMZ
+     8  ALcMQBOcYZc:cHSQYQJacTyYDcaI
+     9  yIRWcDPCXcEcMFbPcNSLcAHPcLbDP
+    10  KcScBNQKZLWJcNKZVc:cEIcCKcXCDyZ
+    11  GcKXTXUMSacEYHPcMVZcFCKEINcX
+    12  yQNOcPCyNGYCcPUKcPXKJcbMcGVRX
+  page 35
+     1  cGCYbGVcSMTcOFRNcGIcNBYcALScM
+     2  CZGVMFcHZcWUcBSOFaWcyIKcNbQNc
+     3  PKXIZcFNcUJNBcEcDSUDacGBbHI
+     4  GFPAc:cLaRKUTQWcZWEcHbMXWW
+     5  PQcWKyBCDURcIFMcEBKNcXRAcKPIc
+     6  XZcBXyTJPcGbYcAHcFaGVCcPFJc
+     7  YHTcyDMAFPQSOQcPWYbQBHcRb
+     8  IcUVLGLcCSWLRFOcTAJZycacBVB
+     9  caEcCBVHcPSJOc:cGXNcPJRcbPAUIX
+    10  EBEcbDcUQcGWDAPBUGcXLRVcE
+    11  QcaSOPbHcIPaEcQXIBcYTBaVcXU
+    12  SYycBLAycQAUGIBaFGcERIcM
+  page 36
+     1  JFPJXcFNXQTJcBOGbacSFFYcCPcbG
+     2  YNcPYBQIUFcSUTcYNaHAcBNJLLI
+     3  c:cHFNYBIcQCbcKWbZGycGZcXFcW
+     4  GTPCcOcDZFYQSFycEDCWMcYVYcUE
+     5  ARVHZcSFDbaYGcIaVyacCGZZT
+     6  DcFUOcTBXIGcFbDCFOLCcyDMDYSO
+     7  BcScKMIOcJMWcVRIcYMOOc:cSNXEcXVcTY
+     8  VCYSEcBMDGXHBcDMZEcLyacERP
+     9  UcYTJcUNOcKcGUBJPMDcNLcUHSBT
+    10  LcXDOcPTcKBBaUcBWMRcCPc:cKWRcCOc
+    11  JHDcVaNcRcXJXcWFEBJTAIZcAZcQPc
+    12  CALUcGDcaFCBcXDZcXEKYVYRcLb
+  page 37
+     1  acYQRcMNbcaHycaPKBSGCWcUWRV
+     2  ZKDHcPDcCbcHIcGXDcQyKTcXUXSOc
+     3  PRLMBJWcBCcZybcSVcAybZGFcQ
+     4  ISZcWPLGUYKcYQNbcYNcAMNcCbEcU
+     5  WIVcbXLCcMVRTcHBDPTVcOEGLcVK
+     6  LcUKcyaXcCBVCAVFcSMcVIbEMyPLc
+     7  :cCNcMYRWLcBaCIGMTcEacFTELSy
+     8  THcNYVUVNcHQGLbQTZcIHYFcXYXc
+     9  NyNPcEMSKcWRTIcbQMcVScNLScLUZa
+    10  DcUTDcAaNcRbODQYIRcKTOKDcWPMVc
+    11  BVQPWcSBSRYIQGcFHHcUWYcNDP
+    12  cALOcAHKLCTHcBKcWQcHLDTIAc
+  page 45
+     1  aIcYKRNOcBOUGWOVcOYJCPcEBHy
+     2  ASBcSEbNIacUcKPMYKcyTcGZcXRVcN
+     3  DVBHCcNOMcRFOJGcTALRTcIOKPXZD
+     4  cBQNRBcbUaXNcPQyEcZSAJIaWaB
+     5  YcNELTDHFycCYLWAcbYXLSc:cBPCR
+     6  BZcJaCcbSZJUGXJXcFLTJcGCNQVc
+     7  CDcYHWXcNAaGZcXbFOcGYbNGDcY
+     8  RcTcXAMcTNcPLRNUECQNKcFULXcOPRP
+     9  WcXyUFGcIVaScBYFUYcCALaJcX
+    10  GMBRcFHMJyMcGaYBJPFQJOLc:c
+    11  YcQMGcLcbCc:cZKWcUaBRcIHIcG
+    12  HcPycRKNYVWUWcOYDcTLCWGbUEc
+  page 46
+     1  KBMcQEVEycQUcMPCEcYKycDZCcRUc
+     2  KQSCJBcNUDcVDMcONRycJDXcVTRcaPCP
+     3  BMPyHMVcTGNc:cIPNKaOHcAQcPYU
+     4  TQUcIWGc:cVbcVMQNERTcBNcXXMXcKY
+     5  IcDPcNLWNbKcFcQaRcZTcYyYAc:cRbbSc
+     6  OYEWcICDc:cFaScWJLNUcZOKcWKZKcH
+     7  DDTIWJbcPHQcSYAcVJBcLcESPKcNU
+     8  WRcIFOPcELTSMcSVBVcFycBICABX
+     9  IcbAHVDcAFNTcWNPTCRLcLyOYcADU
+    10  VcYSbcaVFZcCBcWYcBXOBYIcJKHcY
+    11  ZcMVcXAKcbZcUARVBNLXcORLPNANGc
+    12  aZUABPFZYcOFJYaLcAIcAbcMZL
+  page 47
+     1  BCaAcLcHDRbScAyPycSGaQGcy
+     2  ACZcFHGQZWPcMDFRHcDSBTFScM
+     3  GcHZNcMIBGWIcYGHbZTOcUWM
+     4  AWycGFMcSKXPFKcKNEScbHbcQMGc
+     5  PEcFXVcPUacSWCFEcFGMDLcaTScA
+     6  KXcBOJVcUFbYcIVQOEcFAEXCVcPbPc
+     7  GSbcQCKaPWHc:cWRSRXQVQPcRbRc
+     8  HKOcUyAcIDyPcONUDEcDbaWPXcVcU
+     9  XWc:cBCVacTNcQyCVGUOcCEaIycUD
+    10  ZLBMVc:cGHRcbWTAcyNVcyGycZc:c
+    11  yHJEDHTKCOLcCScCFZc:cLADBGNL
+    12  cRPJIFSHcTODcZAcTXJcQKPMACPbbc
+  page 48
+     1  KIRUEHWBcTWcFXc:caABTNcVNZJUSc
+     2  ZacbQDBcVZHIacNLHIc:cYDJBTcEV
+     3  WFTLcVBJcaDEMacDKYLcRZFZNMZIc
+     4  VOTSbLEcYINcGKBcEVcSAGRCcRXRcN
+     5  RWbEycEAyISTXcNKCHcCyDGcYca
+     6  LcXTcCRSc:cHyZcKFcbBQc:cXNcZFDXyM
+     7  SCYcEHbcAGBcEXQUcDYAaIRKQ
+     8  UcWROScAJabybcHSOcRWBcASFZy
+     9  GaKcLNMVcOHDc:cXBJcYPcZVWcLAMc
+    10  PNWcZPSbOyXcacYMKcCRUcaRCAcQOZ
+    11  FRTHcOBc:cKbSAcYJBUOCcZAOcPWY
+    12  WPUYHVYcBHPacSCNEMHUbcGLF
+
+
+12. CORRECTIONS TO EARLIER FILES
+
+  Earlier versions of these findings said the following. All are wrong or out
+  of date:
+  - "Made with TeX/dvips", "a Mac is needed", "each rune is placed separately".
+  - "1,024 px was a measuring error." It is Word's spacing block.
+  - "The 256-character cut is not supported." It is real.
+  - "35 lines are not explained." All 108 now match.
+  - "Only page 45 was made with real Office code." All nine now are.
