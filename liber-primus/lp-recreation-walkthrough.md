@@ -91,6 +91,8 @@ The [method](./pipeline.txt), [rune font](./LPRunes.tff) and [docx](./LPpages.do
 
 ## 5. Set the Paper and Printer (Do Not Skip)
 
+![LPR font](./lp-pages-to-check.png)
+
 > Word stretches the page very slightly based on the default printer, even when saving a PDF. The older "A4 Rotated" instructions are wrong. Use these.
 
 ### Paper
