@@ -183,6 +183,8 @@ sha256sum LPpages.pdf
 
 Confirm the hash matches the host copy, then convert:
 
+![density](./density-checksum.png)
+
 ```bash
 convert -density 400 LPpages.pdf %d.jpg
 sha256sum *.jpg
