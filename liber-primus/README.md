@@ -184,5 +184,4 @@ Check it yourself against [`liber-primus__images--full`](https://github.com/cica
 
 ## Still to do
 
-- **Control test:** change only the default printer back to Microsoft XPS Document Writer and make the PDF again. `PIPELINE.txt` says Letter paper gives 0 of 9, with `2.jpg` starting `33de5b55`. This was not run here.
 - **Repeats by other people**, ideally with no AI help.
