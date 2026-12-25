@@ -8,7 +8,7 @@ Walkthrough of an outside test in normal desktop Word 2010, 25 December 2026.
 typed runes in Word 2010  ->  PDF saved by Word  ->  JPGs made by ImageMagick on Ubuntu 12.04
 ```
 
-The method, rune font and Word document come from **Healthy Realist [DCPH]** (`PIPELINE.txt`, third edition, 25 December 2026). This test followed that method on a separate computer. The third edition says a 9 of 9 match in normal desktop Word had not been seen yet.
+The method, rune font and Word document came from [Dropflux](https://github.com/Dr0pflux). This test followed that method on a separate computer. The third edition says a 9 of 9 match in normal desktop Word had not been seen yet.
 
 ## What this shows, and what it does not
 
