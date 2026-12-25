@@ -148,6 +148,8 @@ sudo apt-get install imagemagick ghostscript
 
 4. Check the versions against section 3:
 
+![Version](./show-gs-im-versions.png)
+
 ```bash
 convert -version
 gs --version
