@@ -6,7 +6,7 @@ A collection of independent forensic analyses, methodology notes, and reconstruc
 
 | Investigation | Focus Areas | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **LP Page Recreation** | Reconstruction, analysis | In Progress | [Write-up](./lp-page-recreation/) |
+| **LP Page Recreation** | Reconstruction, analysis | In Progress | [Write-up](./test-1/WALKTHROUGH.md) |
 
 ---
 
