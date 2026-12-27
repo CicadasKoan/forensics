@@ -1,0 +1,25 @@
+Sub MakePDFs()
+    Dim p As Integer, n As Integer, bad As String
+    Dim src As String, dst As String, d As Document
+    For p = 17 To 74
+        src = "\\VBOXSVR\LP-Share\docx\LP_page_" & p & ".docx"
+        dst = "\\VBOXSVR\LP-Share\my-pdf\LP_page_" & p & ".pdf"
+        If Dir(dst) = "" Then
+            On Error Resume Next
+            Err.Clear
+            Set d = Nothing
+            Set d = Documents.Open(FileName:=src, ReadOnly:=True, AddToRecentFiles:=False)
+            If Not d Is Nothing Then
+                d.ExportAsFixedFormat OutputFileName:=dst, ExportFormat:=wdExportFormatPDF, OpenAfterExport:=False, OptimizeFor:=wdExportOptimizeForPrint, Range:=wdExportAllDocument, Item:=wdExportDocumentContent, IncludeDocProps:=True, CreateBookmarks:=wdExportCreateNoBookmarks, DocStructureTags:=True, BitmapMissingFonts:=True, UseISO19005_1:=False
+                If Err.Number <> 0 Then bad = bad & " " & p
+                d.Close SaveChanges:=wdDoNotSaveChanges
+            Else
+                bad = bad & " " & p
+            End If
+            On Error GoTo 0
+        End If
+        If Dir(dst) <> "" Then n = n + 1
+        DoEvents
+    Next p
+    MsgBox n & " of 58 PDFs are in my-pdf. Problems:" & IIf(bad = "", " none", bad) & vbCrLf & "Printer: " & ActivePrinter
+End Sub
