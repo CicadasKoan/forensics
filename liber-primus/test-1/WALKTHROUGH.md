@@ -228,4 +228,4 @@ To check it yourself, download those pages and run `sha256sum` on them. In the "
 ## Still to do
 
 - **Repeats by other people**, ideally with no AI help.
-- **Fully recreate the rest of the pages, with artwork.
+- **Fully** recreate the rest of the pages, with artwork.
