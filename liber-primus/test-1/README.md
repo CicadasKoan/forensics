@@ -66,4 +66,4 @@ The recreated hashes on the Ubuntu screen:
 
 ## Credit and AI use
 
-The method, rune font and Word document come from **Healthy Realist [DCPH]**, who worked them out with an AI (Claude). In this test a person ran Word, made the PDF and ran the conversion.
+The method, rune font and Word document come from **[Drop](https://github.com/Dr0pflux/)**, who worked them out with an AI (Claude). In this test a person ran Word, made the PDF and ran the conversion.
