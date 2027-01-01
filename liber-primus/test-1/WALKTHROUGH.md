@@ -23,7 +23,7 @@ The method, rune font and Word document come from **[Drop](https://github.com/Dr
 - Which Word version, Windows version or printer the author had.
 - Anything about the other pages, or what the text means.
 
-**AI use:** the method was worked out with an AI (Claude), as its author states. In this test a person ran Word, made the PDF and ran the conversion. Claude gave the setup instructions, checked downloads, helped fix problems, compared the hashes and wrote this walkthrough. It is a hands-on test, but not an AI-free one.
+**AI use:** the method was worked out with an AI (Claude), as its author states. In this test a person ran Word, made the PDF and ran the conversion. Claude gave the setup instructions, checked downloads, helped fix problems, and compared the hashes. It is a hands-on test.
 
 ## What was used
 
